@@ -40,7 +40,7 @@ Inactive Members:
  - Pwnium CTF 2014. [Link](https://ctftime.org/event/150)
 
 **Join**
-If you are interested in joining our team all you need is to contact [maro](https://www.facebook.com/marobkri) or [chaker](https://www.facebook.com/benhammouda.chaker).
+If you are interested in joining our team all you need is to contact [maro](https://www.facebook.com/maroueneboubakri) or [chaker](https://www.facebook.com/benhammouda.chaker).
 The only requirement is to be motivated.
 
 
