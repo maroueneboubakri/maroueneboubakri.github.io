@@ -4,6 +4,8 @@ title: About
 permalink: /about/
 ---
 
+<img class="portrait" src="/images/marouene-boubakri-portrait.jpg" alt="Portrait of Marouene Boubakri" width="180" height="180">
+
 Hello! My name is Marouene Boubakri. I am a Principal Engineer in Platform and Hardware Security at NXP Semiconductors, based in Sophia Antipolis, France. I hold a Ph.D. in Computer Engineering, with research focused on the design and implementation of Trusted Execution Environments (TEEs) for RISC-V, and an engineering degree in Digital Security from EURECOM.
 
 My background spans industry, academia, research, and open-source software development. My research interests include hardware and system security, trusted execution environments, confidential computing, processor architectures, trusted firmware, operating systems, applied cryptography, and offensive security.

@@ -111,6 +111,21 @@ img {
   max-width: 100%;
 }
 
+// Portrait on the About page
+.portrait {
+  float: right;
+  width: 180px;
+  height: 180px;
+  margin: 5px 0 15px 25px;
+  border-radius: 50%;
+
+  @include mobile {
+    display: block;
+    float: none;
+    margin: 0 auto 20px;
+  }
+}
+
 // Fixes images in popup boxes from Google Translate
 .gmnoprint img {
   max-width: none;
