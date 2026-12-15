@@ -327,4 +327,6 @@ Bringing the firmware up on the FPGA exposed things an emulator does not show:
 
 OP-TEE on RISC-V started at NXP as an architecture port. With an open core, open firmware and a standard path between the two domains, it is now a complete, inspectable TEE stack, and I continue to maintain it upstream.
 
+If you like this work and want to reference it in yours, please cite the research paper: [IEEE Xplore, document 11282953](https://ieeexplore.ieee.org/document/11282953/).
+
 *I work at NXP Semiconductors. This post is written in a personal capacity, and the views in it are my own.*
