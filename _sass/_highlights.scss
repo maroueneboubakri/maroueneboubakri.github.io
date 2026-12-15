@@ -143,3 +143,11 @@ pre {
   background-color: "#282C34";
   color: whitesmoke;
 }
+
+// Inline code sits on the page background, not in a highlighted block
+:not(pre) > code {
+  background-color: $lightGray;
+  color: $darkerGray;
+  padding: 1px 4px;
+  border-radius: 3px;
+}

@@ -262,6 +262,22 @@ nav {
     font-style: italic;
   }
 
+  table {
+    margin: 15px 0;
+    width: 100%;
+  }
+
+  th, td {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: bold;
+  }
+
   .comments {
     margin-top: 10px;
   }
