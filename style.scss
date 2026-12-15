@@ -338,7 +338,7 @@ th {
     border-top: 1px solid var(--line);
   }
 
-  a {
+  .post-title {
     color: var(--strong);
     font-weight: 500;
     line-height: 1.45;
@@ -346,7 +346,12 @@ th {
     text-wrap: balance;
   }
 
-  a:hover {
+  .tags {
+    display: block;
+    margin-top: 3px;
+  }
+
+  .post-title:hover {
     color: var(--link);
     text-decoration: underline;
   }
@@ -363,10 +368,21 @@ th {
   font-size: 15px;
 }
 
-// Tags: after the date of a post, and the index on the Tags page
+// Tags: after the date of a post, under titles in lists, and the index on the Tags page
 .tag {
   display: inline-block;
-  margin-right: 14px;
+  margin: 2px 4px 2px 0;
+  padding: 1px 8px;
+  border-radius: 3px;
+  background: var(--soft);
+  color: var(--link);
+  font: 400 13px/1.6 $mono;
+  text-decoration: none;
+}
+
+.tag:hover {
+  background: var(--link);
+  color: var(--bg);
 }
 
 .tag-index {

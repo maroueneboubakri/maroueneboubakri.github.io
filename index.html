@@ -12,7 +12,10 @@ layout: default
     {% for post in year.items %}
     <li>
       <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%b %d" }}</time>
-      <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+      <div>
+        <a class="post-title" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+        {% include tags.html tags=post.tags %}
+      </div>
     </li>
     {% endfor %}
   </ul>
