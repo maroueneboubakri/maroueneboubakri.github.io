@@ -3,6 +3,10 @@ layout: page
 title: News
 permalink: /news/
 ---
+- Dec 2026: My talk "OP-TEE for RISC-V: State of the Port" has been accepted for presentation in the RISC-V Developer Room at FOSDEM 2027, to be held on January 30–31, 2027, in Brussels, Belgium.
+- Dec 2026: Launched RISC-V Trusted Firmware (TF-RV), an open-source initiative focused on trusted firmware, security and confidential computing for RISC-V.
+- Nov 2026: Awarded First Place 🥇 for Best Paper at the Cyber Security Awareness Week (CSAW'26) Applied Research Competition (ARC MENA), hosted by New York University Abu Dhabi, for our paper "GATOR-V: Accelerating the RISC-V Confidential Computing Ecosystem with a Production-Grade TEE".
+- Mar 2026: Successfully defended my Ph.D. thesis entitled "Design and Implementation of a RISC-V Trusted Execution Environment".
 - Dec 2025: My paper "GATOR-V: Accelerating the RISC-V Confidential Computing Ecosystem with a Production-Grade TEE" has been accepted and published in IEEE Access (Q1, IF 3.6).
 - Nov 2025: My research paper "A Survey of RISC-V Secure Enclaves and Trusted Execution Environments" has been accepted and published in MDPI Electronics (IF 2.6). 
 - Dec 2024: Awarded 3rd Place at Ph0wn CTF 2024, Sophia-Antipolis, France.
