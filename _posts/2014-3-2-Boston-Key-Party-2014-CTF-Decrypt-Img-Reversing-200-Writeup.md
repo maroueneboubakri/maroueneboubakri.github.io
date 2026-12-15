@@ -2,12 +2,12 @@
 title: Boston Key Party 2014 CTF - Decrypt Img - Reversing200 - Writeup
 ---
 
-The task :
+The task:
 
 We encrypted an image that we drew in paint, but lost the original! Can you recover it for us?  
 [Challenge file](http://bostonkeyparty.net/challenges/decryptimg-a921005aad6a6b6b445d0d754d54a311.zip)
 
-First the program is compiled under Win8 using new Win8 API, so it can be executed only under Win8 or in some cases Wine. I don't have a Win8 machine so I tried to write a program that uses the Crypt DLL to perform encryption.
+First, the program is compiled for Win8 using the new Win8 API, so it can be executed only under Win8 or, in some cases, Wine. I don't have a Win8 machine, so I tried to write a program that uses the Crypt DLL to perform the encryption.
 
 The encryption function signature is the following:
 
@@ -15,11 +15,11 @@ The encryption function signature is the following:
 void encrypt(unsigned int8[] file, int32 length, unsigned int8[] key, int32 keylen);
 ```
 
-In our case the image file is encrypted using a 54 bytes key length.
+In our case the image file is encrypted using a 54-byte key.
 
 <!--more-->
 
-Here is an example program that encrypt a raw data.
+Here is an example program that encrypts raw data.
 
 ```C
 #include
@@ -85,9 +85,9 @@ return 0;
 }
 ```
 
-Now I have a test file with its encryted file to work on it.
+Now I have a test file and its encrypted version to work on.
 
-After that I tried to reverse the encryption function and the following is the implementation of the cryption function :
+After that I tried to reverse the encryption function. The following is its implementation:
 
 ```C
 void derivk( char*key, int keylen)
@@ -149,25 +149,25 @@ while ( fj < length );
 }
 ```
 
-Generally, the key is computed like this :
+Generally, the key is computed like this:
 
-for the first 54 Bytes:
+For the first 54 bytes:
 
     thekey[0] = plain[0] XOR crypted[0];  
     thekey[1] = plain[1] XOR crypted[1] XOR thekey[0] XOR 1;
     thekey[2] = plain[2] XOR crypted[2] XOR thekey[1] XOR 2;  
     ...  
 
-After that the new derivated keys will be used, All we need to know is the first Key (the original one)
+After that, the new derived keys will be used. All we need to know is the first key (the original one).
 
-So to get the key we must know some parts of the plain data (the first 54 bytes)
+So to get the key we must know some parts of the plain data (the first 54 bytes).
 
-Its a bitmap file, we know the structure of the BMP header file and some fields remain constants (like the type, bitmap offset, reserved.. )
+It's a bitmap file. We know the structure of the BMP file header, and some fields remain constant (like the type, bitmap offset, reserved...).
 
-The only three variables that we don't know them, is only the width, the height and the bitmap size of the picture, and we compute theme like this : We know that the file size is 1 440 054 bytes if we subtract the header size (54 bytes) it still 1 440 000 which can give us a 800 x 600 image size. Bitmap size can be computed now.  
-Like this we discovered 54 bytes of the plain text and it is sufficient to calculate the key.
+The only three variables that we don't know are the width, the height and the bitmap size of the picture, and we compute them like this: we know that the file size is 1 440 054 bytes. If we subtract the header size (54 bytes), 1 440 000 bytes remain, which can give us an 800 x 600 image size. The bitmap size can be computed now.  
+This way we discovered 54 bytes of the plaintext, which is sufficient to calculate the key.
 
-To do this, I coded this program :
+To do this, I coded this program:
 
 ```C
 `#include  
@@ -266,13 +266,13 @@ return 0;
 }`
 ```
 
-This program will output the key :  
+This program outputs the key:  
 djkfah8Fh2389jksdhfSDHFJKLf894hlasdfhalsdf789h4JKASDHF
 
-Since its a Symetric Encryption alorithm to get the plain image file we simply encrypt it with the key shown below. (Using the same program)
+Since it's a symmetric encryption algorithm, to get the plain image file we simply encrypt the encrypted file with the key shown above (using the same program).
 
 As an output we get the plain image file.
 
-And the flag for a 200 PTS is : **DLL_importing_is_ez!**
+And the flag for 200 pts is: **DLL_importing_is_ez!**
 
-Thanks !
+Thanks!

@@ -6,29 +6,29 @@ Hi,
 
 European Cyber Week CTF is a contest exclusively reserved for "European" students.
 
-I'am not eligible to play but I joined the CTF later in order to keep practicing and learn new stuff .
+I'm not eligible to play, but I joined the CTF later in order to keep practicing and learn new stuff.
 
-Red Diamond in the Binary category was the hardest task regarding the number of players who solved it (7 solves).
+Red Diamond, in the Binary category, was the hardest task regarding the number of players who solved it (7 solves).
 
-The given file was a Windows binary for AMD64 !
+The given file was a Windows binary for AMD64!
 
-I imported the binary file into IDAPro, then, with a top-down look at the string list I saw many paths to  **mruby** header files such as _/home/FlL/mruby1.3.0/mruby/include/mruby/value.h_
+I imported the binary file into IDA Pro. Then, with a top-down look at the string list, I saw many paths to **mruby** header files such as _/home/FlL/mruby1.3.0/mruby/include/mruby/value.h_
 
-I "googled" mruby. It is a lightweight implementation of the Ruby language. From this point I figured out that my mission will be hard because I never wrote a single line of ruby code. But remember that my goal is to learn new stuff ! So ! Let's do it !
+I "googled" mruby. It is a lightweight implementation of the Ruby language. From this point I figured out that my mission would be hard, because I had never written a single line of Ruby code. But remember that my goal is to learn new stuff! So, let's do it!
 
-Mruby can be linked and embedded within an application, which is the case. In addition, Ruby programs can be compiled into byte code using the mruby compiler.
+Mruby can be linked and embedded within an application, which is the case here. In addition, Ruby programs can be compiled into bytecode using the mruby compiler.
 
-Typically the challenge file is an application embedding a mruby bytecode and an interpreter.
+Typically, the challenge file is an application embedding mruby bytecode and an interpreter.
 
-I spent some time reading about MRB file format and **RiteVM**.
+I spent some time reading about the MRB file format and **RiteVM**.
 
-MRB file starts with  _RITE00_... as magic number. I searched that pattern inside the binary and, yes !, I found it.
+An MRB file starts with _RITE00_... as its magic number. I searched for that pattern inside the binary and, yes, I found it!
 
-The bytecode program starts from offset 0x80A20 in the file (0x100482020 offset in memory)
+The bytecode program starts at offset 0x80A20 in the file (offset 0x100482020 in memory).
 
-I dumped the bytecode to a  _red_diamond.mrb_  file.
+I dumped the bytecode to a _red_diamond.mrb_ file.
 
-Mruby package provides an interpreter program "mruby". I downloaded mruby sources and I compiled it.
+The mruby package provides an interpreter program, "mruby". I downloaded the mruby sources and compiled them.
 
 <!--more-->
 
@@ -51,11 +51,11 @@ NoMethodError: undefined method 'usleep' for main
 
   
 
-Well ! I got a message printed to screen, however the program crashed due to call to undefined function  _usleep_.
+Well! I got a message printed to the screen; however, the program crashed due to a call to the undefined function _usleep_.
 
   
 
-I added the sleep module from here  _[https://github.com/matsumotory/mruby-sleep](https://github.com/matsumotory/mruby-sleep)_  ! But instead of specifying the github path, I cloned the module source and specified its path in the disk to  **build_config.rb**. I did this in order to be able to easily alter the code if needed.
+I added the sleep module from here: _[https://github.com/matsumotory/mruby-sleep](https://github.com/matsumotory/mruby-sleep)_! But instead of specifying the GitHub path, I cloned the module source and specified its path on disk in **build_config.rb**. I did this in order to be able to easily alter the code if needed.
 
   
 
@@ -67,7 +67,7 @@ MRuby::Build.new do |conf|
 ...
 ```
 
-I did the same thing for the other requested modules. Those are,  **mruby-eval, mruby-iconv, mruby-md5 and mruby-pack.**
+I did the same thing for the other required modules. Those are **mruby-eval, mruby-iconv, mruby-md5 and mruby-pack.**
 
 
 ```bash
@@ -82,7 +82,7 @@ MRuby::Build.new do |conf|
 
 ```
 
-Then I compiled again mruby.
+Then I compiled mruby again.
 ```bash
 
 root@maro-vm:~/ecw/mruby# ./minirake clean
@@ -90,7 +90,7 @@ root@maro-vm:~/ecw/mruby# ./minirake
 
 ```
 
-I tried again to run the program.
+I tried to run the program again.
 
 ```bash
 root@maro-vm:~/ecw/mruby#./bin/mruby -b red_diamond.mrb
@@ -101,9 +101,9 @@ NO :(
 ```
 
   
-Good ! works fine !
+Good! It works fine!
 
-Using -v option it is possible to see VM codes of the program.
+Using the -v option, it is possible to see the VM codes of the program.
 
 
 ```bash
@@ -367,60 +367,60 @@ irep 0x555555874ce0 nregs=5 nlocals=2 pools=0 syms=1 reps=0
 
   
 
-Sadly there is not decompiler for the bytecode. I spent to much time reading about RiteVM opcodes and play with the interactive mruby shell "**mirb**" to understand what the program does.
+Sadly, there is no decompiler for the bytecode. I spent too much time reading about RiteVM opcodes and playing with the interactive mruby shell "**mirb**" to understand what the program does.
 
   
 
-The program starts by printing "CRACKME!" to screen, sleeps a while (random seconds), prints "Let me check if you deserve a flag ...", sleeps a while again perform a test on found method result then prints "NO ! :(" and exits.
+The program starts by printing "CRACKME!" to the screen, sleeps a while (random seconds), prints "Let me check if you deserve a flag ...", sleeps a while again, performs a test on the found method's result, then prints "NO :(" and exits.
 
   
 
-If the found method returns 1 then it loads the content of $salt global variable, append it to "\342\235\250\342\225\257\302\260\342\226\241\302\260\342\235\251\342\225\257\357\270\265\342\224\273\342\224\201\342\224\273", compute the md5 over it, hex encode it and prints flag is and the flag value.
+If the found method returns 1, then it loads the content of the $salt global variable, appends it to "\342\235\250\342\225\257\302\260\342\226\241\302\260\342\235\251\342\225\257\357\270\265\342\224\273\342\224\201\342\224\273", computes the MD5 over it, hex encodes it and prints "flag is" and the flag value.
 
   
-If found returns 0, then "NO :(" is printed and the program exists.
+If found returns 0, then "NO :(" is printed and the program exits.
 
-The program author has extended the String class by adding 3 methods ,  **first**,  **last** and  **found**.
-
-
-It is obvious that irep 0x555555874c20 is the implementation of "_first_" method since it returns the element with index -1 of an array.
-
-irep 0x555555874ce0 is for "_last_" method because it returns the element with index -1 of an array.
-
-irep 0x5555558743e0 is the implementation of found method.
-
-It reads the second argument passed to the program using  _eval(ARGV[2])_  then the argument value is checked if it is the expected value or not.
-
-It reads the first element using the defined first method and check if it is equal to "W", if it is the case, it loads the last character and check if it is "a" if so, further checks is done.
-
-Then the third character (index incremented by 2) is tested if it is equal to the first character.
-
-Next, the index is decremented by 1 to test if the first character is equal to "0"
-
-The fourth character must be equal to "4" + 1 = "5"
-
-The fifth character must be equal to "9"
-
-The sixth character must be "("
-
-The seventh character must be "8"
-
-Hence the correct password is  **W0W59(8a**
+The program author has extended the String class by adding 3 methods: **first**, **last** and **found**.
 
 
-Finally the :$salt global variable is set to eval(ARGV[2]) which is the second argument.
+It is obvious that irep 0x555555874c20 is the implementation of the "_first_" method, since it returns the element with index -1 of an array.
 
-The function return 1 if the argument satisfies the test otherwise it returns 0.
+irep 0x555555874ce0 is for the "_last_" method, because it returns the element with index -1 of an array.
 
-The strange thing is that by feeding the correct input to the program it kept saying NO ! :(
+irep 0x5555558743e0 is the implementation of the found method.
 
-And since I'm sure that what I did is correct ! I putted the flag in the requested format and I submitted it to the platform and BOM! it is accepted ! and that's why maybe players failed to solve it ! or maybe that the there is many solutions for this challenge also.
+It reads the second argument passed to the program using _eval(ARGV[2])_, then checks whether the argument value is the expected one or not.
+
+It reads the first element using the defined first method and checks if it is equal to "W". If that is the case, it loads the last character and checks if it is "a". If so, further checks are done.
+
+Then the third character (index incremented by 2) is tested to see if it is equal to the first character.
+
+Next, the index is decremented by 1 to test if the first character is equal to "0".
+
+The fourth character must be equal to "4" + 1 = "5".
+
+The fifth character must be equal to "9".
+
+The sixth character must be "(".
+
+The seventh character must be "8".
+
+Hence, the correct password is **W0W59(8a**
+
+
+Finally, the :$salt global variable is set to eval(ARGV[2]), which is the second argument.
+
+The function returns 1 if the argument satisfies the test; otherwise, it returns 0.
+
+The strange thing is that when I fed the correct input to the program, it kept saying NO :(
+
+And since I was sure that what I did was correct, I put the flag in the requested format, submitted it to the platform and BOOM! It was accepted! Maybe that's why players failed to solve it! Or maybe there are also many solutions for this challenge.
 
  
-Flag was  **ECW{983b428e721bcfceabf6c77d9e819d8d}**
+The flag was **ECW{983b428e721bcfceabf6c77d9e819d8d}**
 
   
-And yes the author was right !
+And yes, the author was right!
 
 ```bash
 In [5]: print "\342\235\250\342\225\257\302\260\342\226\241\302\260\342\235\251\342\225\257\357\270\265\342\224\273\342\224\201\342\224\273"
@@ -434,19 +434,19 @@ In [5]: print "\342\235\250\342\225\257\302\260\342\226\241\302\260\342\235\251\
 
   
 
-Another way to solve this challenge could be dealing with it as a blackbox by counting the number of instruction executed for each input.
+Another way to solve this challenge could be to deal with it as a black box by counting the number of instructions executed for each input.
 
-This could not work here since the characters are not checked in order. You need in this case to trace the program execution. After googling a while, I found an interesting module which is "**mruby-debug-example**" it hooks the VM function which fetches the opcodes and dump it.
+This could not work here, since the characters are not checked in order. In this case you need to trace the program execution. After googling for a while, I found an interesting module, "**mruby-debug-example**". It hooks the VM function which fetches the opcodes and dumps them.
 
   
 
-The module can be downloaded from here  [https://github.com/masuidrive/mruby-debug-example](https://github.com/masuidrive/mruby-debug-example)
+The module can be downloaded from here: [https://github.com/masuidrive/mruby-debug-example](https://github.com/masuidrive/mruby-debug-example)
 
 
 Add it to your build_config.rb and compile again using minirake.
 
 
-Now by running the program you can get a full execution trace !
+Now, by running the program, you can get a full execution trace!
 
 ```bash
 ...
@@ -489,7 +489,7 @@ Let me check if you deserve a flag ...0x5555555ebea4: OP_MOVE   R6      R5
 
 ```
 
-The author maybe added the sleep methods to prevent bruteforce ! You can at this level modify mrb_sleep.c source file and modufy the usleep implementation and make it sleeps for 0 seconds for example.
+Maybe the author added the sleep methods to prevent bruteforcing! At this point you can modify the usleep implementation in the mrb_sleep.c source file and make it sleep for 0 seconds, for example.
 
 ```c
 
@@ -501,9 +501,9 @@ The author maybe added the sleep methods to prevent bruteforce ! You can at this
 
 ```
 
-You can than write a sample python script to bruteforce the password !
+You can then write a sample Python script to bruteforce the password!
 
-Here is a python script which can be used to find the first character.
+Here is a Python script which can be used to find the first character.
 
 ```python
 import subprocess
@@ -542,11 +542,11 @@ for i in range(32,127):
 
   
 
-Found ! the first character is W.
+Found! The first character is W.
 
   
 
-But keep in mind that this way is good to quickly solve a CTF task but in general it is much leet to understand how things work (VM implementation etc..) !
+But keep in mind that this way is good for quickly solving a CTF task, but in general it is much more leet to understand how things work (VM implementation, etc.)!
 
 
 That's all!

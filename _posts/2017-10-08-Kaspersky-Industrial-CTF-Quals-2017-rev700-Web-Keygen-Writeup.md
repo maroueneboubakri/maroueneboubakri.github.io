@@ -5,7 +5,7 @@ title: Kaspersky Industrial CTF Quals 2017 - Web Keygen - rev700 - Writeup
 
 Hi,
 
-Typically this was not really a web task but a reversing one instead. The task implements a relatively small and straightforward custom VM interpreter using Javascript.
+Typically this was not really a web task but a reversing one instead. The task implements a relatively small and straightforward custom VM interpreter using JavaScript.
 
 crackme! http://95.85.55.168/vmctf.html_
 
@@ -71,9 +71,9 @@ while s.check() == sat:
   
 Obviously, we need to reverse the VM implementation before we can start reversing the VM bytecode.
 
-A top-down look at the obfuscated source code shows that CoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCo function fetch an opcode and dispatches the opcode to the corresponding operation.
+A top-down look at the obfuscated source code shows that the CoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCoCo function fetches an opcode and dispatches it to the corresponding operation.
 
-Following is the list of the opcode with corresponding x86 operation.
+The following is the list of the opcodes with the corresponding x86 operations.
 
 1 - PUSH
 2 - MOV
@@ -96,7 +96,7 @@ Following is the list of the opcode with corresponding x86 operation.
 
  To get an execution trace, we modify the code and add some logging messages to all operations.
 
-Let's take the XOR operation as example.
+Let's take the XOR operation as an example.
 
 ```javascript
     nextInst()
@@ -121,7 +121,7 @@ Let's take the XOR operation as example.
 
 It is enough to add logging messages to all operations and execute the script to get a readable trace and understand what the program does.
 
-Here is the de-obfuscated version of the VM implementation
+Here is the de-obfuscated version of the VM implementation:
 
 ```javascript
 class Reg0
@@ -738,11 +738,11 @@ web700.html:265 ret
 
 It is obvious that an encrypted string of size 37 is written at the beginning.
 
-Then many constants are following, yes it is 32-bit CRC lookup table.
+Then many constants follow. Yes, it is a 32-bit CRC lookup table.
 
-The next instructions compute the CRC of 8 bytes input string.
+The next instructions compute the CRC of an 8-byte input string.
 
-Here is a python implementation of the computation routine:
+Here is a Python implementation of the computation routine:
 
 ```python
 L = [0,1996959894,...,755167117] 
@@ -755,14 +755,14 @@ def myH(key):
 
 ```
 
-Finally the computed CRC is compared to 870690368 (0x33E5AE40).
+Finally, the computed CRC is compared to 870690368 (0x33E5AE40).
 
-We use Z3 to find a 8 bytes string of CRC32 value is 0x33E5AE40.
+We use Z3 to find an 8-byte string whose CRC32 value is 0x33E5AE40.
 
 yjlltzfo is a solution.
 
  
-Let's run GetFlag("yjlltzfo") and see what happens
+Let's run GetFlag("yjlltzfo") and see what happens.
 
  
 In addition to the first trace, we got:
@@ -834,10 +834,10 @@ web700.html:304 cmp 3, 37
 
 ```
 
-The password was accepted. However we got a garbage string. The entered password is used as a key to decrypt the flag.
+The password was accepted. However, we got a garbage string. The entered password is used as a key to decrypt the flag.
 
  
-According to the trace, here is a python implementation of decryption routine.
+According to the trace, here is a Python implementation of the decryption routine.
 
 
 ```
@@ -846,9 +846,9 @@ print "".join([chr(flag[i] ^ ord(password[i % 8])) for i in range(len(flag))])
 
 ```
 
-We should find a valid password which is used to decrypt the flag starting with "KLCTF"
+We should find a valid password which decrypts the flag to a string starting with "KLCTF".
 
-Finally We add the appropriate constraints to Z3 and we put all stuff together.
+Finally, we add the appropriate constraints to Z3 and put everything together.
 
 My solver:
 
@@ -899,7 +899,7 @@ while s.check() == sat:
 
 ```
 
-The password is **8XcCDUhG** and flag is **KLCTF7B0AEB2426A8F829276C73A32241ADBA**
+The password is **8XcCDUhG** and the flag is **KLCTF7B0AEB2426A8F829276C73A32241ADBA**
 
   
 That's all :))

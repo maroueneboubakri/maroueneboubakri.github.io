@@ -2,9 +2,9 @@
 title: Nuit du Hack 2016 Quals - Matryoshka4 - Crack500 - Writeup
 ---
 
-Hi, I'm member of Pwnium tunisian CTF team. We were ranked #31 in this CTF because we played only 2 guys. I hope we will do better next CTF ;)
+Hi, I'm a member of the Tunisian CTF team Pwnium. We were ranked #31 in this CTF because only 2 of us played. I hope we will do better in the next CTF ;)
 
-This task was the 4th level of the Crack series tasks of NDH. The previous levels were quiet easy except the last level which was tricky(as they said).
+This task was the 4th level of the Crack series of NDH tasks. The previous levels were quite easy, except the last level, which was tricky (as they said).
 
 ```bash
 file stage4.bin
@@ -13,16 +13,16 @@ stage4.bin: DOS/MBR boot sector
 
 <!--more-->
 
-The given binary is a bootloader. To run it I used qemu.
+The given binary is a bootloader. To run it I used QEMU.
 
 ```bash
 qemu-system-x86_64 -fda stage4.bin
 ```
 
-After booting the program asks for a magic word. Let's go further with debugging.
+After booting, the program asks for a magic word. Let's go further with debugging.
 
  
-The -s option from Qemu is an alias for -gdb tcp::1234. This will setup Qemu to listen on port 1234 and wait for a gdb connection to it. The -S option makes Qemu stop execution until we provide the continue command c. Let's execute again the bootloader and attach GDB to it
+The -s option of QEMU is an alias for -gdb tcp::1234. This sets up QEMU to listen on port 1234 and wait for a GDB connection to it. The -S option makes QEMU stop execution until we provide the continue command c. Let's execute the bootloader again and attach GDB to it.
 
 ```bash
 qemu-system-x86_64 -fda stage4.bin -s -S
@@ -33,7 +33,7 @@ Remote debugging using 127.0.0.1:1234
 c
 ```
 
-I tried to print each executed instruction and its dissassemblyin order to have a global idea about the execution trace
+I tried to print each executed instruction and its disassembly in order to have a global idea of the execution trace.
 
 ```bash
 (gdb)set logging on
@@ -44,22 +44,22 @@ I tried to print each executed instruction and its dissassemblyin order to have 
 > end
 ```
 
-That was not so helpful so I decided to proceed with static analysis. The bootloader is a RAW binary and to disassemble it I used ndisasm
+That was not so helpful, so I decided to proceed with static analysis. The bootloader is a raw binary, and to disassemble it I used ndisasm.
 
 ```bash
 ndisasm -b 16 stage4.bin
 ```
  
-The bootloader uses BIOS interrupts and that's why I set the processor mode to 16 bits.
+The bootloader uses BIOS interrupts, and that's why I set the processor mode to 16 bits.
 
-After getting the disassembly file I tried to find CMP instructions inside it.
+After getting the disassembly file, I tried to find CMP instructions inside it.
 
 
-Instructions starting from the 0x6B3 offset attempt to compare the content of the CL register with printable ASCII chars which form the Good_Game_! string. I thought that I found the flag and that this task does not diserve 500 pts at all :D. I restarted the bootloader and entred the flag. I got "OK...You win this time..." I entred the flag in the platform but it has been rejected.
+Instructions starting from offset 0x6B3 compare the content of the CL register with printable ASCII chars which form the Good_Game_! string. I thought that I had found the flag and that this task did not deserve 500 pts at all :D. I restarted the bootloader and entered the flag. I got "OK...You win this time..." I entered the flag on the platform, but it was rejected.
 
-Maybe it is a side effect...Maybe it is part of the challenge...Obfuscation...But in all cases a program must accept only one string in input which is the flag.
+Maybe it is a side effect... Maybe it is part of the challenge... Obfuscation... But in any case, a program must accept only one string as input, which is the flag.
 
-Forget about that. Let's read again the disassembly, try to identify which parts of the bootloader is the validation routine. The idea which came across my mind is to search for instructions blocks that try to load bytes from memory and do baisc operations on it.
+Forget about that. Let's read the disassembly again and try to identify which part of the bootloader is the validation routine. The idea which came to my mind is to search for instruction blocks that load bytes from memory and do basic operations on them.
 
  
 I found the following block:
@@ -84,17 +84,17 @@ I found the following block:
 
 ```
 
-This block is used to decrypt the output messages
+This block is used to decrypt the output messages,
 
 and it is also used to encrypt the input flag.
 
-The encryption/decryption key is :
+The encryption/decryption key is:
 
 ```
 6C 53 05 6A 5C FC FB 0E AD 4A B9 93 AD 3D 16 33 14 DE 45 4A 12 78 E8 A0 FF
 ```
   
-To find out how the flag is XORed I relied on Hardware breakpoint on read.
+To find out how the flag is XORed, I relied on a hardware read watchpoint.
 
 ```bash
 (gdb) target remote 127.0.0.1:1234
@@ -150,7 +150,7 @@ edi  0x1003 4099
 
   
 
-and so on ...
+And so on...
   
     flag[0x1003] ^ 0x28 = 0x6c => 0x44
     flag[0x1004] ^ 0x37 = 0x53 => 0x64

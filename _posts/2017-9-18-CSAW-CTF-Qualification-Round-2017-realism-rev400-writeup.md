@@ -1,24 +1,24 @@
 ---
-title: CSAW CTF Qualification Round 2017- realism - rev400 - Writeup
+title: CSAW CTF Qualification Round 2017 - realism - rev400 - Writeup
 ---
 
 Hi,
 
-This is a quick and dirty writeup for realism task.
+This is a quick and dirty writeup for the realism task.
 
-The binary is a 16-bits bootloader.
+The binary is a 16-bit bootloader.
 
-The flag checking function is based on PSADBW instruction.
+The flag-checking function is based on the PSADBW instruction.
 
-According to documentation, the instruction computes the absolute value of the difference of 8 unsigned byte integers from the source operand (second operand) and from the destination operand (first operand). These 8 differences are then summed to produce an unsigned word integer result that is stored in the destination operand.
+According to the documentation, the instruction computes the absolute value of the difference of 8 unsigned byte integers from the source operand (second operand) and from the destination operand (first operand). These 8 differences are then summed to produce an unsigned word integer result that is stored in the destination operand.
 
-In the given program the instruction operates on xmm2 and xmm5 registers.
+In the given program, the instruction operates on the xmm2 and xmm5 registers.
 
 When operating on 128-bit operands, two packed results are computed. Here, the 8 low-order bytes of the source and destination operands are operated on to produce a word result that is stored in the low word of the destination operand, and the 8 high-order bytes are operated on to produce a word result that is stored in bits 64 through 79 of the destination operand. The remaining bytes of the destination operand are cleared.
 
-Then the computed sum of absolute differences are compared against excpected result. 2 chars are compared at one time.  
+Then the computed sums of absolute differences are compared against the expected result. 2 chars are compared at a time.  
 
-Following is my solver:
+The following is my solver:
 
 <!--more-->
 

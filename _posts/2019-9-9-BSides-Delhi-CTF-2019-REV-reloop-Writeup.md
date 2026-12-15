@@ -4,9 +4,9 @@ title: BSides Delhi CTF 2019 - Reloop Reversing - Writeup
 
 Hi,
  
-Challenge file is [here](https://drive.google.com/file/d/1JRm-E1HRVU8EmAlhz1ajADmUEyk6hpF4/view)
+The challenge file is [here](https://drive.google.com/file/d/1JRm-E1HRVU8EmAlhz1ajADmUEyk6hpF4/view).
   
-Following is my Angr-based solver: 
+The following is my Angr-based solver: 
 
 <!--more-->
 

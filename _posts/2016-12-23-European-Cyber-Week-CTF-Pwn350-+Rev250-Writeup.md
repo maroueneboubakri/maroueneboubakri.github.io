@@ -8,10 +8,10 @@ This time I will just publish the exploits I wrote to solve the tasks.
 
 ### The QUIZZZZ - Pwn350
 
- 1. Leak Canary Value 
- 2. Leak Stack Address (2 bytes) 
+ 1. Leak the canary value 
+ 2. Leak the stack address (2 bytes) 
  3. Brute force the remaining byte 
- 4. ROP chain to run a commande
+ 4. ROP chain to run a command
 
 <!--more-->
 
@@ -72,13 +72,13 @@ for bf in range(256):
 ### La rançon du succès - For250
 
 
-Dump process and analyze binay
+Dump the process and analyze the binary
 
 ```bash
 vol.py -f dump.mem --profile=Win7SP0x64 procdump -D dump/ -p 2656
 ```
 
-Export Key
+Export the key
 
 ```bash
 vol.py -f dump.mem --profile=Win7SP0x64 printkey -K "SOFTWARE\ANGRYDUCK"

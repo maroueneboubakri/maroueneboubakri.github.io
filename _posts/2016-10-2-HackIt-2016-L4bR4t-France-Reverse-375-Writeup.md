@@ -4,7 +4,7 @@ title: Hackit CTF 2016 - L4bR4t - rev375 - writeup
 
 Hello,
 
-In this task we were given a shared library “_SecretLabXLib.so_” and a zip file containing an encrypted and a plain jpeg files.
+In this task we were given a shared library, “_SecretLabXLib.so_”, and a zip file containing encrypted and plain JPEG files.
 
 **Task description:**
 
@@ -16,11 +16,11 @@ We managed to get a binary, which has something to do with that crypto-trigger s
 
 And now we have a good chance to find out what secrets hides laboratory-X.
 
-The first step I did is printing the symbol table of the shared library to figure out what functions are exported.
+The first step was to print the symbol table of the shared library to figure out what functions are exported.
 
 **Analyzing the shared object**
 
-By running  _objdump -T_  I got mangled symbols name. De-mangling can be done using _nm -C_.
+By running _objdump -T_, I got mangled symbol names. Demangling can be done using _nm -C_.
 
 <!--more-->
 
@@ -56,23 +56,23 @@ root@maro-vm:~/hackit/rev375# nm -C SecretLabXLib.so
 U operator new[](unsigned long)@@GLIBCXX_3.4
 ```
 
-_SuperSecretLabCryptor2000_ class exports all methods requested to perform encryption/decryption.
+The _SuperSecretLabCryptor2000_ class exports all the methods required to perform encryption/decryption.
 
   
 
-It is obvious that  **CBC** is used as mode of operation.
+It is obvious that **CBC** is used as the mode of operation.
 
   
 
-Still need to figure out what Cryptographic algorithm, Key length, IV and Key were used.
+We still need to figure out which cryptographic algorithm, key length, IV and key were used.
 
   
 
-Before to go deeper in analysis, I would to like to mention at this level that the shared object is a white-box cryptography implementation.
+Before going deeper into the analysis, I would like to mention at this point that the shared object is a white-box cryptography implementation.
 
   
 
-How ?  _CryptFile_ method takes as argument only filename, no encryption key is specified. The key is instantiated at runtime.
+How? The _CryptFile_ method takes only a filename as argument; no encryption key is specified. The key is instantiated at runtime.
 
   
 
@@ -80,7 +80,7 @@ How ?  _CryptFile_ method takes as argument only filename, no encryption key is 
 
   
 
-In few words, white-box cryptography is aimed at protecting secret keys from being disclosed in a software implementation.
+In a few words, white-box cryptography aims at protecting secret keys from being disclosed in a software implementation.
 
   
 
@@ -92,11 +92,11 @@ More details in this paper: http://joye.site88.net/papers/Joy08whitebox.pdf
 
   
 
-**What encryption algorithm is implemented ?**
+**What encryption algorithm is implemented?**
 
   
 
-By getting a look at substitution box (_SBox_) you can determine that it is related to  **AES**.
+By having a look at the substitution box (_SBox_), you can determine that it is related to **AES**.
 
   
 ```c
@@ -104,10 +104,10 @@ unsigned char sbox[256] ={99, 124, 119, 123, 242, 107, 111, 197, 48...};
 ```
 
 
-**What is the Key length ?**
+**What is the key length?**
 
   
-Can be determined by looking at  _CryptFile(char*)_  method disassembly. The key length is passed as argument to key_setup method.
+It can be determined by looking at the disassembly of the _CryptFile(char*)_ method. The key length is passed as an argument to the key_setup method.
 
 ```assembly
 ...
@@ -120,32 +120,32 @@ call    __ZN25SuperSecretLabCryptor20009key_setupEPKhPji
 The key length is 256 bits.
 
 
-**What are the initialization vector (IV) and the Key ?**
+**What are the initialization vector (IV) and the key?**
 
-To make life easier for me I chose to use the library to extract the (IV, Key) rather than reversing the  _key_init_,  _iv_init_ and  _setup_key_ functions.
+To make life easier for me, I chose to use the library to extract the (IV, Key) rather than reversing the _key_init_, _iv_init_ and _setup_key_ functions.
 
-Following is general overview of the encryption process.
+The following is a general overview of the encryption process.
 
 The constructor does the following operations:
 
--Initializes a timestamp attribute through  _time_ function.
+-Initializes a timestamp attribute through the _time_ function.
 
--Initializes key attribute through  _init_key_ method. The timestamp attribute is used here to add randomness to resulted key.
+-Initializes the key attribute through the _init_key_ method. The timestamp attribute is used here to add randomness to the resulting key.
 
--Initializes the IV attribute using  _init_iv_ method. IV depends on initialized key (xoring with first 16 bytes of key).
+-Initializes the IV attribute using the _init_iv_ method. The IV depends on the initialized key (XORing with the first 16 bytes of the key).
 
   
-CryptFile method reads the provdied file and calls  _key_setup_ method.  _key_setup_ takes the initialized key and the key length as argument and generates the final key to be used in encryption.
+The CryptFile method reads the provided file and calls the _key_setup_ method. _key_setup_ takes the initialized key and the key length as arguments and generates the final key to be used in the encryption.
 
-The content encryption is done by invoking  _encrypt_cbc_ method which takes as argument, respectively, input buffer, buffer length, output buffer, key, key length and iv.
+The content encryption is done by invoking the _encrypt_cbc_ method, which takes as arguments, respectively, the input buffer, buffer length, output buffer, key, key length and IV.
 
-Finally the result is written back to the file.
+Finally, the result is written back to the file.
 
-To perform encryption, I wrote the following C code. It is based on the provided library. It simulates  _SuperSecretLabCryptor2000_ object creation and calls the  _CryptFile_ method.
+To perform the encryption, I wrote the following C code. It is based on the provided library. It simulates the creation of a _SuperSecretLabCryptor2000_ object and calls the _CryptFile_ method.
 
-I did it with C not with C++ ! This is ugly but for sure there is a way to import a C++ class from a shared object and use it with no header file provided.
+I did it in C, not in C++! This is ugly, but for sure there is a way to import a C++ class from a shared object and use it with no header file provided.
 
-The code also prints out the Key and IV.
+The code also prints out the key and IV.
 
 **My Solver**
 
@@ -225,9 +225,9 @@ The code also prints out the Key and IV.
   }
   ```
 
-But stop ! how can you get the correct key to decrypt the pictures ? In other words, what is the value of the correct timestamp used to generate the correct key and iv ?
+But stop! How can you get the correct key to decrypt the pictures? In other words, what is the value of the correct timestamp used to generate the correct key and IV?
 
-I assumed that the timestamp used to encrypt the files is simply the last modification time of the encrypted file !
+I assumed that the timestamp used to encrypt the files is simply the last modification time of the encrypted file!
 
 By running:
 
@@ -245,9 +245,9 @@ root@maro-vm:~/hackit/rev375# stat -c %Y *
 1469990104 (plain)
 ```
   
-All encrypted files have the same last modification time. Using 1469990552 in my C code does not give a valid (Key, IV) !
+All encrypted files have the same last modification time. Using 1469990552 in my C code does not give a valid (Key, IV)!
 
-By opening a plain picture with a hex editor I noticed that there is Fri, 17 Jun 2016 04:01:17 as creation date in exif metadtas in addition to XCryptoPicture as software.
+By opening a plain picture with a hex editor, I noticed Fri, 17 Jun 2016 04:01:17 as the creation date in the EXIF metadata, in addition to XCryptoPicture as the software.
 
 ```bash
 root@maro-vm:~/hackit/rev375# date -d "Fri, 17 Jun 2016 04:01:17" +"%s"
@@ -255,14 +255,14 @@ root@maro-vm:~/hackit/rev375# date -d "Fri, 17 Jun 2016 04:01:17" +"%s"
 ```
   
 
-Running the the code with  **1466128877** timestamp gave the same encrypted header as the other encrypted pictures. It is the good one !
+Running the code with the **1466128877** timestamp gave the same encrypted header as the other encrypted pictures. It is the right one!
 
   
 
-The correct key and iv are printed also.
+The correct key and IV are also printed.
 
   
-Finally put all together in one python script.
+Finally, I put it all together in one Python script.
 
 ```python
 
@@ -282,7 +282,7 @@ decryptor = AES.new(key, mode, IV=IV)
         pimg.write(img)
 ```
 
-Now we are able to decrypt the jpeg files and see the flag.
+Now we are able to decrypt the JPEG files and see the flag.
 
 
 flag:  **h4ck1t{CrYp70_3xxP3R1m3N75_VV0n7_4LVV4Y5_3ND_VV3ll}**

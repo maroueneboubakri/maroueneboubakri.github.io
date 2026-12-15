@@ -4,11 +4,11 @@ title: 3DS CTF 2016 - High Power Computing - rev500 - writeup
 
 Hello,
 
-We were given a program which is pretended to print the flag by the end of its execution. The first run prints that it will takes days to finish the execution. The question to answer is, what makes it take this too much time ? The quick answer is simple operations such as multiplication, division, modulo,exponentiation...are made using loops. The program has several functions such as  _um()_,_feliz()_,_natal()_,  _ano()_... each function is responsible for a specific operation.
+We were given a program which is supposed to print the flag at the end of its execution. The first run prints that it will take days to finish the execution. The question to answer is: what makes it take so much time? The quick answer is that simple operations such as multiplication, division, modulo, exponentiation... are made using loops. The program has several functions such as _um()_, _feliz()_, _natal()_, _ano()_... Each function is responsible for a specific operation.
 
-The job is simply to analyse function by function, figure out what it does and simplify it using arithmetic operators or optimized functions.
+The job is simply to analyze the program function by function, figure out what each one does and simplify it using arithmetic operators or optimized functions.
 
-For example let's start with  _um()_  function
+For example, let's start with the _um()_ function.
 
 <!--more-->
 
@@ -19,7 +19,7 @@ __uint64 um(__uint64 a1)
 }
 ```
 
-The function is just incrementing a variable. Can be just:
+The function is just incrementing a variable. It can be just:
 
 ```c
 __uint64 um(__uint64 a1)
@@ -30,7 +30,7 @@ __uint64 um(__uint64 a1)
 
   
 
-Now what functions call  _um()_  ? Let's take _natal()_
+Now, what functions call _um()_? Let's take _natal()_.
 
 ```c
  __uint64 natal(__uint64 a1,  __uint64 a2)
@@ -48,7 +48,7 @@ Now what functions call  _um()_  ? Let's take _natal()_
 }
 ```
 
-The function is just adding 2 numbers, and can be simplified to:
+The function is just adding 2 numbers and can be simplified to:
 
 ```c
  __uint64 natal(__uint64 a1,  __uint64 a2)
@@ -58,7 +58,7 @@ return a1 + a2;
 ```
 
 
-We do the same, What functions use  _natal()_  ? Let's take _novo()_
+We do the same: what functions use _natal()_? Let's take _novo()_.
 
 ```c
  __uint64 novo( __uint64 a1,  __uint64 a2)
@@ -73,7 +73,7 @@ We do the same, What functions use  _natal()_  ? Let's take _novo()_
 }
 ```
 
-The function is multiplying 2 numbers and Can be only:
+The function is multiplying 2 numbers and can be just:
 
 ```c
  __uint64 novo( __uint64 a1,  __uint64 a2)
@@ -128,7 +128,7 @@ int  main(int argc, const char **argv, const char **envp)
 }
 ```
 
-Run and compile prints the value 39a667347306e209 and the flag was  **3DS{39a667347306e209}**
+Compiling and running it prints the value 39a667347306e209, and the flag was **3DS{39a667347306e209}**
 
   
 That's all :)

@@ -4,11 +4,11 @@ title: DefCamp CTF Qualification 2017 - Chio - rev360 - Writeup
 
 Hi,
 
-The task worths 360 pts. I was the first solver to earn bonus points, but, I didn't like the fact of releasing hint few hours before the end of the CTF, since there were few teams already solved the challenge without hints and with a lot of guessing and this is totally unfair.
+The task was worth 360 pts. I was the first solver and earned bonus points, but I didn't like the fact that a hint was released a few hours before the end of the CTF, since a few teams had already solved the challenge without hints and with a lot of guessing, and this is totally unfair.
 
 The hardest part of the challenge was to determine the target architecture of the provided binary file.
 
-The given  [binary](https://dctf.def.camp/quals-2017-kalskflsafkl/public_crack.bin) is a Chip8 ROM file. This information was not mentioned in the task statement, however the task title gave me a hint about the target CPU.
+The given [binary](https://dctf.def.camp/quals-2017-kalskflsafkl/public_crack.bin) is a Chip8 ROM file. This information was not mentioned in the task statement; however, the task title gave me a hint about the target CPU.
 
 Disassemble the binary with a Chip8 disassembler:
 
@@ -192,19 +192,19 @@ Disassemble the binary with a Chip8 disassembler:
 
   
 
-Reffering to  [Chip8 Instruction set](http://devernay.free.fr/hacks/chip8/C8TECH10.HTM),
+Referring to the [Chip8 instruction set](http://devernay.free.fr/hacks/chip8/C8TECH10.HTM):
 
-When the program starts, it draws PA557 on the screen, prompting to enter the password.
+When the program starts, it draws PA557 on the screen, prompting the user to enter the password.
 
-Using DRW instruction, it reads n bytes from memory, starting at the address stored in I. These bytes are then displayed as sprites on screen at coordinates (Vx, Vy). Sprites are XORed onto the existing screen.
+Using the DRW instruction, it reads n bytes from memory, starting at the address stored in I. These bytes are then displayed as sprites on the screen at coordinates (Vx, Vy). Sprites are XORed onto the existing screen.
 
-Then using LD instruction, it waits for a key press, stores the value of the key in V1 to V14 registers.
+Then, using the LD instruction, it waits for a key press and stores the value of the key in registers V1 to V14.
 
-After 14 key presses, the program compares each register V1 to V14 to an expected values, and if they are not equal, it jumps to label 824 where the program clears the display and draws a bad password message.
+After 14 key presses, the program compares each of the registers V1 to V14 to an expected value, and if they are not equal, it jumps to label 824, where the program clears the display and draws a bad password message.
 
-Hence, the first keypress stored at register V1 should be equal to 1, next keypress should be 13 and so on and so forth.
+Hence, the first key press, stored in register V1, should be equal to 1, the next key press should be 13, and so on and so forth.
 
-According to the documentation, computers which originally used the Chip8 language had a 16-key hexadecimal keypad. After several tries, emulating the ROM file, I built the keymap mapping each keycode to my keyboard.
+According to the documentation, computers which originally used the Chip8 language had a 16-key hexadecimal keypad. After several tries emulating the ROM file, I built the keymap mapping each keycode to my keyboard.
 
 ```bash  
 '1': 0,
@@ -225,13 +225,13 @@ According to the documentation, computers which originally used the Chip8 langua
 'v': 15,
 ```
 
-Hence, the requested key presses are the following 2xcw1xcxfcdrz4f.
+Hence, the requested key presses are the following: 2xcw1xcxfcdrz4f.
 
-Entering this cheatcode should make the program jump to addr_522 label where the screen is cleared and a sprite series are loaded and printed to screen.
+Entering this cheat code should make the program jump to the addr_522 label, where the screen is cleared and a series of sprites is loaded and printed to the screen.
 
 The string was  **DEC0DEDBEA75**.
 
-Finally, as the task states, after find the flag, you should make it compatible yourself.
+Finally, as the task states, after finding the flag, you should make it compatible yourself.
 
 The flag is DCTF{SHA256("dec0dedbea75")} =  **DCTF{d3b9bd4dcdd5e697ee29c1dc8c9c4174558dd46dca22a7b7f3af5404c04164e2}**
 

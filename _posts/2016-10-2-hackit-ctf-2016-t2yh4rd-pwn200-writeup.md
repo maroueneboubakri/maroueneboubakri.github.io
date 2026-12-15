@@ -4,15 +4,15 @@ title: Hackit CTF 2016 - t2yh4rd - pwn200 - writeup
 
 Hello,
 
-This writeup will be quick and dirty. The idea behind the challenge is about guessing a random generated password to win the game and get a shell. You lose the game after 3 bad tries.
+This writeup will be quick and dirty. The idea behind the challenge is to guess a randomly generated password to win the game and get a shell. You lose the game after 3 bad tries.
 
-I spent much time reversing the binary, to figure out how the password is generated, because this is the first time I deal with a  _Position Independent Executable._
+I spent a lot of time reversing the binary to figure out how the password is generated, because this was the first time I had dealt with a _Position Independent Executable._
 
-Well, to solve the task all what we need is to guess the value used to seed the random number generator. Like this we can determine the generated password.
+Well, to solve the task, all we need is to guess the value used to seed the random number generator. This way we can determine the generated password.
 
-The seed is calculated based on current time stamp and current process id. We don't know the pid. We have to bruteforce it. But we have only 3 tries !. Easy ! just overflow the "tries" variable buffer in stack to get infinite tries. That's all !
+The seed is calculated from the current timestamp and the current process ID. We don't know the PID, so we have to bruteforce it. But we have only 3 tries! Easy! Just overflow the "tries" variable buffer on the stack to get infinite tries. That's all!
 
-Here is the exploit. Don't ask me why I wrote it in C !
+Here is the exploit. Don't ask me why I wrote it in C!
 
 <!--more-->
 
@@ -111,4 +111,4 @@ return 0;
 }
 
 ```
-After few seconds I got the flag. **h4ck1t{S0M3tiM35_n33D_b2UtEf02c3}**
+After a few seconds I got the flag. **h4ck1t{S0M3tiM35_n33D_b2UtEf02c3}**

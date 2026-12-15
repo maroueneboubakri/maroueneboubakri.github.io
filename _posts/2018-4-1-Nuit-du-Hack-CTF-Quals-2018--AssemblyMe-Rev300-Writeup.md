@@ -4,17 +4,17 @@ title: Nuit du Hack CTF Quals 2018 - AssemblyMe - Rev300 - Writeup
 
 Hi,  
   
-I didn't publish a CTF writeup since a while and now I'm back with a write-up which demonstrates how I solved the task in few minutes :p  
+I haven't published a CTF writeup for a while, and now I'm back with a writeup which demonstrates how I solved the task in a few minutes :p  
   
-We were given a web page which asks for an authentification password.  
+We were given a web page which asks for an authentication password.  
 [http://assemblyme.challs.malice.fr](http://assemblyme.challs.malice.fr/)  
   
 The goal is to reverse engineer the code and figure out the correct password.  
   
 The steps I followed to solve the challenge were:  
   
-[+] Read Webpage source code  
-[+] Invoke the authentication function from Chrome console  
+[+] Read the webpage source code  
+[+] Invoke the authentication function from the Chrome console  
   
 <!--more-->
 
@@ -28,9 +28,9 @@ Module["asm"]["_checkAuth"]
 
   
 [+] Download the Wasm file [http://assemblyme.challs.malice.fr/index.wasm](http://assemblyme.challs.malice.fr/index.wasm)  
-[+] Decompile the wasm file to a C file using **wasmdec**  [https://github.com/wwwg/wasmdec](https://github.com/wwwg/wasmdec)  
+[+] Decompile the Wasm file to a C file using **wasmdec** [https://github.com/wwwg/wasmdec](https://github.com/wwwg/wasmdec)  
   
-There are other alternatives but the wasmdec gave me the best result.  
+There are other alternatives, but wasmdec gave me the best result.  
   
 
 ```bash
@@ -39,9 +39,9 @@ $wasmdec -i index.wasm -o index.c -m
 ```
 
   
-[+] Looking at memory dump file **index.c.mem.bin**, I saw "Obfuscation" and "Encryption" related strings... I thought it will be a pain in the ass but...I tried another way  
-[+] Search for return value **1761** in **index.c** file only 2 occurences in **fn_25()** function  
-[+] Seems that the function returns 1761 if the verification fails otherwise it returns 1690  
+[+] Looking at the memory dump file **index.c.mem.bin**, I saw "Obfuscation" and "Encryption" related strings... I thought it would be a pain in the ass, but... I tried another way  
+[+] Search for the return value **1761** in the **index.c** file: only 2 occurrences, in the **fn_25()** function  
+[+] It seems that the function returns 1761 if the verification fails; otherwise, it returns 1690  
   
 
 ```javascript
@@ -65,12 +65,12 @@ return 1690;
 ```
 
   
-**fn_47** seems to be a strncmp like function:  
+**fn_47** seems to be a strncmp-like function:  
 [-] The first argument local_0 points to the input.  
-[-] The second argument is the index in memory  
-[-] The third atgument is number of bytes to compare.  
+[-] The second argument is the index in memory.  
+[-] The third argument is the number of bytes to compare.  
   
-[+] I learned from index.js file that to access memory I can use **Module["buffer"]**  
+[+] I learned from the index.js file that to access memory I can use **Module["buffer"]**  
 [+] Get 4 bytes from memory at index 1616  
   
 
@@ -92,11 +92,11 @@ dec.decode(Module["buffer"].slice(1616,1620)) + dec.decode(Module["buffer"].slic
 ```
 
   
-[+] Provide it to the web page gives  
+[+] Providing it to the web page gives:  
 [+] Authentication is successful. The flag is NDH{password}  
   
-Maybe isn't the intended solution regarding the encryption and the obfuscation but anyway I managed to authenticate myself :p  
+Maybe this isn't the intended solution, given the encryption and the obfuscation, but anyway I managed to authenticate myself :p  
   
 Flag: **NDH{d51XPox)1S0xk5S11W_eKXK,,,xie}**  
   
-Cheers !
+Cheers!

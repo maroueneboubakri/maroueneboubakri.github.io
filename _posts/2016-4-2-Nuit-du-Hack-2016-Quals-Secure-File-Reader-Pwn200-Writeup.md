@@ -4,14 +4,14 @@ title: Nuit du Hack 2016 Quals - Secure File Reader - Pwn200 - Writeup
 
 Hi,
 
-I'm member of Pwnium tunisian CTF team. We were ranked #31 in this CTF ! 
-Nice rank for a team of 2 members right ?
+I'm a member of the Tunisian CTF team Pwnium. We were ranked #31 in this CTF! 
+Nice rank for a team of 2 members, right?
 
-I hope we will do better next CTF ;)
+I hope we will do better in the next CTF ;)
 
-The binary file takes a filename as argument and checks if the file size is less than 4096 then dumps its content to a buffer otherwise the program prints an error message.
+The binary takes a filename as argument and checks if the file size is less than 4096. If so, it dumps the file's content to a buffer; otherwise, the program prints an error message.
 
-Using GDB let's try to let the program accept a big filesize. To do this I changed the value returned by the check_size function to 1.
+Using GDB, let's try to make the program accept a big file size. To do this I changed the value returned by the check_size function to 1.
 
 ```bash
 (python -c 'print "A"*4200') > /tmp/big
@@ -28,7 +28,7 @@ eip 0x41414141 0x41414141
 
 <!--more-->
 
-Great we have a segmentation fault. 4128 bytes is enough to overflow the return address.
+Great, we have a segmentation fault. 4128 bytes is enough to overflow the return address.
 
 The stack is not executable.
 
@@ -39,7 +39,7 @@ Start      End        Perm Name
 ```
 
   
-The system and execve does not exist in the binary so we can't do a big thing with Ret2libc.
+The system and execve functions do not exist in the binary, so we can't do much with ret2libc.
 
 ```bash
 readelf -s pwn | grep system
@@ -52,16 +52,16 @@ readelf -s pwn | grep exec
   2209: 080ee9f4     4 OBJECT  GLOBAL DEFAULT   24 _dl_make_stack_executable
 ```
 
-_dl_make_stack_executable is an interesting function and can be used to mark the stack as executable but I will do the job simpler.
+_dl_make_stack_executable is an interesting function and can be used to mark the stack as executable, but I will do the job in a simpler way.
 
 Time for ROP ;)
 
-The binary is statically linked with libc so there is a big probability to hit with a ROP chain to call execv syscall. I used ROPgadget to generate a rop chain. By testing it I got SIGSEGV at 0x00000000 and this because the gadgets contain NULL byte.
+The binary is statically linked with libc, so there is a high probability of finding a ROP chain that calls the execve syscall. I used ROPgadget to generate a ROP chain. When testing it I got a SIGSEGV at 0x00000000, because the gadgets contain NULL bytes.
 
-xor eax, eax; ret gadgets are located in offssets having NULL bytes. For this reason I had to manually resolve this issue. To go further I replaced xor eax eax; ret gadget with the following 2 gadgets mov eax, 0xffffffff; ret; inc eax; ret this will overflow the EAX register and the value will be 0.
+The xor eax, eax; ret gadgets are located at offsets containing NULL bytes. For this reason I had to resolve this issue manually. To go further, I replaced the xor eax, eax; ret gadget with the following 2 gadgets: mov eax, 0xffffffff; ret; and inc eax; ret. This overflows the EAX register, and the value becomes 0.
 
   
-The final ropchain I made was the following:
+The final ROP chain I made was the following:
 
 
 ```python
@@ -119,7 +119,7 @@ f.write(p)
 f.close()
 ```
 
-Now how to let the program accept the created payload ? The program uses the stat() function to read the file size. This let me think in Race Condition. The idea is to provide a symlink to a small file at the begining and then after the program executes the stat() fucntion and before executing the open() function I point the symlink to the payload (big file). To do this I used the following 2 scripts:
+Now, how do we make the program accept the created payload? The program uses the stat() function to read the file size. This made me think of a race condition. The idea is to provide a symlink to a small file at the beginning; then, after the program executes the stat() function and before it executes the open() function, I point the symlink to the payload (big file). To do this I used the following 2 scripts:
 
   
 race1.sh file
@@ -155,7 +155,7 @@ scp  -P 55552 /tmp/small chall@securefilereader.quals.nuitduhack.com:/tmp
 
 ```
 
-Put all stuffs togther
+Put everything together:
 
 ```
 cd /tmp
@@ -163,7 +163,7 @@ cd /tmp
 ```
 
 
-And after few seconds you get a shell for you and your family for free :D
+And after a few seconds you get a shell for you and your family for free :D
 
   
 
@@ -175,4 +175,4 @@ rUN!RuN$RUn!Y0U$W1N_TH3_R4c3
 $
 ```
 
-That's all !
+That's all!

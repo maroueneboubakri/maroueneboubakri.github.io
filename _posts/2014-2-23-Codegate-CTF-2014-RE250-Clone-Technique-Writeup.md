@@ -2,13 +2,13 @@
 title: Codegate CTF 2014 - RE250 - Clone Technique - Writeup
 ---
 
-Hi !
+Hi!
 
-On executing the file, the process will be duplicated 400 times. Each process creates its child by a command line that contains 3 arguments. The first and second arguments are numbers used in a hashing function and used also to generate the next process arguments. The third argument is the process number.
-So, the task typically is about finding which child process contains the flag (or what are the corrects args to pass to the program).
-My approach to solve the tass was first to generate the correct arguments sequence numbers, then try to pass them to the hashing function "sub_401070" with a string at .text:00401149 , and try to figure out the result.
+On executing the file, the process is duplicated 400 times. Each process creates its child with a command line that contains 3 arguments. The first and second arguments are numbers used in a hashing function and also used to generate the next process's arguments. The third argument is the process number.
+So the task is basically about finding which child process contains the flag (or what the correct args to pass to the program are).
+My approach to solving the task was first to generate the correct sequence of arguments, then try to pass them to the hashing function "sub_401070" with a string at .text:00401149, and try to figure out the result.
 <!--more-->
-The script I created to generate the sequence was a little bit complicated, the result was :
+The script I created to generate the sequence was a little bit complicated. The result was:
 
     3026539702 3580248161 2
     466510610 2867152813 3
@@ -22,9 +22,9 @@ The script I created to generate the sequence was a little bit complicated, the 
     994078838 1090513760 401
 
 
-Then I wrote the hashing function that will test all the arguments triple :
+Then I wrote the hashing function that tests all the argument triples.
 
-The C program 
+The C program: 
 
 ```C
 #include
@@ -107,7 +107,7 @@ system("pause");
 }
 ```
 
-The execution result gives a good result using the couple (2937051214, 477169888)  and the flag is :
+The execution gives a good result using the pair (2937051214, 477169888), and the flag is:
 **And Now His Watch is Ended**
 
 Thanks

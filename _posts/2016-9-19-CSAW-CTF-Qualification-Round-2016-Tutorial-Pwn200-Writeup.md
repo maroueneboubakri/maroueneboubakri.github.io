@@ -5,27 +5,27 @@ title: CSAW CTF Qualification Round 2016 - Tutorial - Pwn200 - Writeup
 
 Hello,
 
-In this task we were given a binary file with NX activated, Canary present and ASLR enabled on the remote server.
+In this task we were given a binary file with NX activated, a canary present and ASLR enabled on the remote server.
 
-The first function prints the address of puts function in libc. (-0x500).
+The first function prints the address of the puts function in libc (-0x500).
 
 The second function prints the canary and a part of a stack address (4 bytes).
 
-With Libc given in addition to all these leaked informationwe can rebuild the process layout in memory and build our payload.
+With libc given, in addition to all this leaked information, we can rebuild the process layout in memory and build our payload.
 
-Below is the exploit I wrote to pwn the service, the script process as follows:
+Below is the exploit I wrote to pwn the service. The script proceeds as follows:
 
 
 - Leak puts() address.
 - Calculate system() address.
-- Leak Canary value.
-- Leak a Stack address.
+- Leak the canary value.
+- Leak a stack address.
 - Calculate the receive buffer address.
-- Place the command to be executed in recieve buffer.
-- Place the canary
-- ROP to system with recieve buffer address as argument.
-- Put all together
-- Enjoy !
+- Place the command to be executed in the receive buffer.
+- Place the canary.
+- ROP to system with the receive buffer address as argument.
+- Put it all together.
+- Enjoy!
 
 <!--more-->
   
@@ -102,4 +102,4 @@ print r.recv()
 
 ```
 
-Cheers !
+Cheers!
