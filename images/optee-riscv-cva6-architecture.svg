@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 760 638" role="img" aria-label="One hart, two domains kept apart by PMP under the M-mode firmware" font-size="13" xmlns="http://www.w3.org/2000/svg" width="760" height="638" font-family="'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>One hart, two domains kept apart by PMP under the M-mode firmware</title>
+  <rect width="760" height="638" fill="#ffffff"/>
+  <text x="24" y="28" font-size="15" font-weight="600" fill="#181818">One hart, two domains kept apart by PMP under the M-mode firmware</text>
+  <g>
+    <rect x="12" y="166" width="60" height="22" rx="11" fill="#515151" fill-opacity="0.16"/>
+    <rect x="12" y="331" width="60" height="22" rx="11" fill="#515151" fill-opacity="0.16"/>
+    <rect x="12" y="511" width="60" height="22" rx="11" fill="#515151" fill-opacity="0.16"/>
+    <text x="42" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#181818">U-mode</text>
+    <text x="42" y="346" text-anchor="middle" font-size="10.5" font-weight="700" fill="#181818">S-mode</text>
+    <text x="42" y="526" text-anchor="middle" font-size="10.5" font-weight="700" fill="#181818">M-mode</text>
+  </g>
+  <g>
+    <g>
+      <rect x="84" y="76" width="344" height="358" rx="12" fill="#eb6834" fill-opacity="0.07"/>
+      <path d="M84 108V88a12 12 0 0 1 12 -12H416a12 12 0 0 1 12 12V108z" fill="#eb6834" fill-opacity="0.22"/>
+      <rect x="84" y="76" width="344" height="358" rx="12" fill="none" stroke="#eb6834" stroke-width="2.5"/>
+    </g>
+    <text x="100" y="97" font-size="13.5" font-weight="700" fill="#181818">Untrusted domain</text>
+    <text x="100" y="126" font-size="11.5" fill="#515151">The rest of memory and the devices</text>
+  </g>
+  <g>
+    <g>
+      <rect x="452" y="76" width="292" height="358" rx="12" fill="#2a78d6" fill-opacity="0.07"/>
+      <path d="M452 108V88a12 12 0 0 1 12 -12H732a12 12 0 0 1 12 12V108z" fill="#2a78d6" fill-opacity="0.22"/>
+      <rect x="452" y="76" width="292" height="358" rx="12" fill="none" stroke="#2a78d6" stroke-width="2.5"/>
+    </g>
+    <text x="468" y="97" font-size="13.5" font-weight="700" fill="#181818">Trusted domain</text>
+    <text x="468" y="126" font-size="11.5" fill="#515151">16 MiB of RAM</text>
+  </g>
+  <g>
+    <g>
+      <rect x="100" y="136" width="172" height="82" rx="8" fill="#eb6834" fill-opacity="0.18"/>
+      <path d="M100 192H272V210a8 8 0 0 1 -8 8H108a8 8 0 0 1 -8 -8z" fill="#eb6834" fill-opacity="0.22"/>
+      <path d="M100 192H272" fill="none" stroke="#eb6834" stroke-width="1.5"/>
+      <rect x="100" y="136" width="172" height="82" rx="8" fill="none" stroke="#eb6834" stroke-width="2"/>
+    </g>
+    <text x="112" y="160" font-weight="700" fill="#181818">Linux applications</text>
+    <text x="112" y="178" font-size="11.5" fill="#515151">xtest, examples</text>
+    <text x="112" y="209" font-size="11.5" font-weight="600" fill="#181818">libteec: TEE Client API</text>
+  </g>
+  <g>
+    <rect x="284" y="136" width="128" height="82" rx="8" fill="#eb6834" fill-opacity="0.18" stroke="#eb6834" stroke-width="2"/>
+    <text x="296" y="160" font-weight="700" fill="#181818">tee-supplicant</text>
+    <text x="296" y="178" font-size="11.5" fill="#515151">serves OP-TEE:</text>
+    <text x="296" y="194" font-size="11.5" fill="#515151">files, TA loading</text>
+  </g>
+  <g>
+    <g>
+      <rect x="468" y="136" width="260" height="82" rx="8" fill="#2a78d6" fill-opacity="0.18"/>
+      <path d="M468 192H728V210a8 8 0 0 1 -8 8H476a8 8 0 0 1 -8 -8z" fill="#2a78d6" fill-opacity="0.22"/>
+      <path d="M468 192H728" fill="none" stroke="#2a78d6" stroke-width="1.5"/>
+      <rect x="468" y="136" width="260" height="82" rx="8" fill="none" stroke="#2a78d6" stroke-width="2"/>
+    </g>
+    <text x="480" y="160" font-weight="700" fill="#181818">Trusted applications</text>
+    <text x="480" y="178" font-size="11.5" fill="#515151">GlobalPlatform applications</text>
+    <text x="480" y="209" font-size="11.5" font-weight="600" fill="#181818">libutee: TEE Internal Core API</text>
+  </g>
+  <g>
+    <g>
+      <rect x="100" y="266" width="312" height="152" rx="8" fill="#eb6834" fill-opacity="0.12"/>
+      <path d="M100 296V274a8 8 0 0 1 8 -8H404a8 8 0 0 1 8 8V296z" fill="#eb6834" fill-opacity="0.26"/>
+      <path d="M100 296H412" fill="none" stroke="#eb6834" stroke-width="1.5"/>
+      <rect x="100" y="266" width="312" height="152" rx="8" fill="none" stroke="#eb6834" stroke-width="2.5"/>
+    </g>
+    <text x="112" y="286" font-size="13.5" font-weight="700" fill="#181818">Linux kernel</text>
+    <text x="400" y="286" text-anchor="end" font-size="11.5" fill="#515151">runs after U-Boot</text>
+  </g>
+  <g>
+    <rect x="112" y="306" width="288" height="46" rx="6" fill="#eb6834" fill-opacity="0.22" stroke="#eb6834" stroke-width="1.75"/>
+    <text x="124" y="325" font-weight="700" fill="#181818">TEE subsystem</text>
+    <text x="124" y="341" font-size="11.5" fill="#515151">exposes the TEE devices to user space</text>
+  </g>
+  <g>
+    <rect x="112" y="362" width="288" height="46" rx="6" fill="#eb6834" fill-opacity="0.22" stroke="#eb6834" stroke-width="1.75"/>
+    <text x="124" y="381" font-weight="700" fill="#181818">OP-TEE driver</text>
+    <text x="124" y="397" font-size="11.5" fill="#515151">optee_msg in shared memory, supplicant RPC</text>
+  </g>
+  <g>
+    <g>
+      <rect x="468" y="266" width="260" height="152" rx="8" fill="#2a78d6" fill-opacity="0.12"/>
+      <path d="M468 296V274a8 8 0 0 1 8 -8H720a8 8 0 0 1 8 8V296z" fill="#2a78d6" fill-opacity="0.26"/>
+      <path d="M468 296H728" fill="none" stroke="#2a78d6" stroke-width="1.5"/>
+      <rect x="468" y="266" width="260" height="152" rx="8" fill="none" stroke="#2a78d6" stroke-width="2.5"/>
+    </g>
+    <text x="480" y="286" font-size="13.5" font-weight="700" fill="#181818">OP-TEE OS</text>
+  </g>
+  <g>
+    <rect x="480" y="305" width="236" height="30" rx="6" fill="#2a78d6" fill-opacity="0.22" stroke="#2a78d6" stroke-width="1.75"/>
+    <rect x="480" y="342" width="236" height="30" rx="6" fill="#2a78d6" fill-opacity="0.22" stroke="#2a78d6" stroke-width="1.75"/>
+    <rect x="480" y="379" width="236" height="30" rx="6" fill="#2a78d6" fill-opacity="0.22" stroke="#2a78d6" stroke-width="1.75"/>
+    <text x="492" y="325" font-size="12" font-weight="600" fill="#181818">Threads and memory management</text>
+    <text x="492" y="362" font-size="12" font-weight="600" fill="#181818">Crypto and secure storage</text>
+    <text x="492" y="399" font-size="12" font-weight="600" fill="#181818">Trusted application loading</text>
+  </g>
+  <g>
+    <g>
+      <path d="M140 220V254" fill="none" stroke="#181818" stroke-width="3"/>
+      <path d="M133 252L140 264L147 252z" fill="#181818"/>
+    </g>
+    <g>
+      <path d="M300 230V254" fill="none" stroke="#181818" stroke-width="3"/>
+      <path d="M293 232L300 220L307 232z" fill="#181818"/>
+      <path d="M293 252L300 264L307 252z" fill="#181818"/>
+    </g>
+    <g>
+      <path d="M508 230V254" fill="none" stroke="#181818" stroke-width="3"/>
+      <path d="M501 232L508 220L515 232z" fill="#181818"/>
+      <path d="M501 252L508 264L515 252z" fill="#181818"/>
+    </g>
+  </g>
+  <text x="152" y="246" font-size="11.5" font-weight="700" fill="#181818">/dev/tee0</text>
+  <text x="312" y="246" font-size="11.5" font-weight="700" fill="#181818">/dev/teepriv0</text>
+  <text x="520" y="246" font-size="11.5" font-weight="700" fill="#181818">system calls</text>
+  <g>
+    <rect x="388" y="44" width="104" height="22" rx="11" fill="#181818" fill-opacity="0.08" stroke="#181818" stroke-width="2"/>
+    <text x="440" y="59" text-anchor="middle" font-size="11.5" font-weight="700" fill="#181818">PMP boundary</text>
+    <line x1="440" x2="440" y1="67" y2="486" stroke="#181818" stroke-width="3" stroke-dasharray="8 6"/>
+  </g>
+  <g>
+    <rect x="84" y="490" width="660" height="64" rx="12" fill="#4a3aa7" fill-opacity="0.14" stroke="#4a3aa7" stroke-width="3"/>
+    <text x="100" y="517" font-size="15" font-weight="700" fill="#181818">RISC-V Trusted Firmware (TF-RV)</text>
+    <text x="100" y="537" font-size="11.5" fill="#515151">SBI and MPXY; serves the RPMI TEE and REQUEST_FORWARD service groups; domains, PMP, timer</text>
+  </g>
+  <g>
+    <g>
+      <path d="M396 436V478" fill="none" stroke="#181818" stroke-width="3"/>
+      <path d="M389 476L396 488L403 476z" fill="#181818"/>
+    </g>
+    <g>
+      <path d="M484 488V446" fill="none" stroke="#181818" stroke-width="3"/>
+      <path d="M477 448L484 436L491 448z" fill="#181818"/>
+    </g>
+  </g>
+  <text x="384" y="458" text-anchor="end" font-size="11.5" font-weight="700" fill="#181818">TEE_CALL</text>
+  <text x="384" y="474" text-anchor="end" font-size="11.5" fill="#515151">RPMI TEE service group over SBI MPXY</text>
+  <text x="496" y="458" font-size="11.5" font-weight="700" fill="#181818">REQUEST_FORWARD</text>
+  <text x="496" y="474" font-size="11.5" fill="#515151">RPMI service group over SBI MPXY</text>
+  <g>
+    <rect x="84" y="570" width="660" height="44" rx="12" fill="#515151" fill-opacity="0.14" stroke="#515151" stroke-width="2"/>
+    <text x="100" y="597" font-weight="700" fill="#181818">Hardware</text>
+    <text x="180" y="597" fill="#181818">CVA6 hart with 8 PMP entries, CLINT, PLIC, UART, 1 GiB of RAM</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowMmM5MDliNS02ZGQ5LTQ4NjEtYmNjMS0wY2JlYzQyNGEzODYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBk2HQYmLkzlI8NGwKtwQeYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozOThmYTU5ZS05ODkxLTRhOGItYWQ1NS1hYzY2OTdiYWVjMTZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoSMX9VfHZAAxVolkWGcZO1wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggDQFIN8y3qyxXgJzXufi0Y4sm3lQEGKtZ28dyLfaygiekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaG+ESkkll5/womgD+ZlkPFUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBMHG6Y/8gGrmYbEO4TCtT6DfQStYsYKDmK0SKHlDrWNZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSSLZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjAyYzkwOWI1LTZkZDktNDg2MS1iY2MxLTBjYmVjNDI0YTM4Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjY3Nzg3ZDYyLTcyMzItNGUzZS1iYjhhLWZhOWMzN2FjMjRlOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCANAUg3zLerLFeAnNe5+LRjiybeVAQYq1nbx3It9rKCJ6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggFBavrwWVNu8sIv3LZe1fc/UceU2lD6g6MAnDx0xbK+yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggrbct0mn0y9FeYNqjo7v/eBT/1buJiPdLS22vsBZYtTl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP21VAom25MekowFHXtQptrdUZmJof4TKAptzd8PvyMzwS7xirOB89+q9eqJBrODET/cbHBfmNL4yFiAaNHYcGo=</c2pa:manifest></metadata></svg>
