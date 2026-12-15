@@ -1,0 +1,40 @@
+    <script>
+      // Runs before the page is drawn, so it never flashes in the wrong theme.
+      // A choice made with the button wins; otherwise follow the system.
+      (function () {
+        var root = document.documentElement;
+        var system = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function saved() {
+          try { return localStorage.getItem('theme'); } catch (e) { return null; }
+        }
+
+        function apply(theme) {
+          root.setAttribute('data-theme', theme);
+          var button = document.querySelector('.theme-toggle');
+          if (button) {
+            button.hidden = false;
+            button.setAttribute('aria-label', theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode');
+          }
+        }
+
+        function current() {
+          return saved() || (system.matches ? 'dark' : 'light');
+        }
+
+        apply(current());
+
+        document.addEventListener('DOMContentLoaded', function () {
+          apply(current());
+          document.querySelector('.theme-toggle').addEventListener('click', function () {
+            var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+            apply(theme);
+          });
+        });
+
+        if (system.addEventListener) {
+          system.addEventListener('change', function () { apply(current()); });
+        }
+      })();
+    </script>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
@@ -9,42 +9,45 @@
       <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
     <![endif]-->
 
+    {% include theme.html %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" />
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
     <meta content='http://il1.picdn.net/shutterstock/videos/12057839/thumb/6.jpg' property='og:image'/> 
   </head>
 
   <body>
-    <div class="wrapper-masthead">
+    <header class="masthead">
       <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
+        <div class="site-info">
+          <p class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></p>
+          <p class="site-description">{{ site.description }}</p>
+        </div>
 
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-			<a href="{{ site.baseurl }}/news">News</a>
-            <a href="{{ site.baseurl }}/about">About</a>
-          </nav>
-        </header>
+        <nav class="site-nav">
+          <a href="{{ site.baseurl }}/"{% if page.url == '/' or page.url == '/index.html' %} aria-current="page"{% endif %}>Blog</a>
+          <a href="{{ site.baseurl }}/news/"{% if page.url == '/news/' %} aria-current="page"{% endif %}>News</a>
+          <a href="{{ site.baseurl }}/about/"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to night mode" hidden>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          </button>
+        </nav>
       </div>
-    </div>
+    </header>
 
     <div id="main" role="main" class="container">
-      {{ content }}
+      {{ content | replace: '<table', '<div class="table-wrap"><table' | replace: '</table>', '</table></div>' }}
     </div>
 
-    <div class="wrapper-footer">
+    <footer class="site-footer">
       <div class="container">
-        <footer class="footer">
-          {% include svg-icons.html %}
-        </footer>
+        {% include social-links.html %}
       </div>
-    </div>
+    </footer>
 
     {% include analytics.html %}
   </body>

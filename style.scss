@@ -1,86 +1,73 @@
 ---
 ---
 
-//
-// IMPORTS
-//
-
 @import "reset";
 @import "variables";
-@import url("https://fonts.googleapis.com/css?family=Roboto+Mono:400,400i,700,700i");
-// Syntax highlighting @import is at the bottom of this file
 
 /**************/
 /* BASE RULES */
 /**************/
 
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
 html {
   font-size: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-	background: $white;
-  font: 400 16px/1.5 "Roboto Mono",monospace;
-  color: $darkGray;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.62 $sans;
+  overflow-wrap: break-word; // long URLs, hashes and function names
 }
 
 .container {
+  max-width: 800px;
   margin: 0 auto;
-  max-width: 740px;
-  padding: 0 10px;
-  width: 100%;
+  padding: 0 20px;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Roboto Mono",monospace;
-  color: $darkerGray;
-  font-weight: bold;
-
-  line-height: 1.7;
-  margin: 1em 0 15px;
-  padding: 0;
-
-  @include mobile {
-    line-height: 1.4;
-  }
+  color: var(--strong);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 2em;
-  a {
-    color: inherit;
+  margin: 0 0 8px;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+
+  @include mobile {
+    font-size: 30px;
   }
 }
 
 h2 {
-  font-size: 24px;
+  margin: 2.1em 0 0.6em;
+  font-size: 1.45em;
 }
 
 h3 {
-  font-size: 20px;
+  margin: 1.7em 0 0.5em;
+  font-size: 1.15em;
 }
 
-h4 {
-  font-size: 18px;
-  color: $gray;
+h4, h5, h6 {
+  margin: 1.5em 0 0.5em;
+  font-size: 1em;
 }
 
-p {
-  margin: 15px 0;
-}
-
-a {
-  color: $blue;
-  text-decoration: none;
-	cursor: pointer;
-  &:hover, &:active {
-    color: $blue;
-  }
+p, ul, ol {
+  margin: 0 0 1.1em;
 }
 
 ul, ol {
-  margin: 15px 0;
-  padding-left: 30px;
+  padding-left: 1.3em;
 }
 
 ul {
@@ -91,12 +78,28 @@ ol {
   list-style-type: decimal;
 }
 
+ul ul, ol ul {
+  list-style-type: circle;
+}
+
 ol ul, ul ol, ul ul, ol ol {
   margin: 0;
 }
 
-ul ul, ol ul {
-  list-style-type: circle;
+li {
+  margin: 0.3em 0;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
 }
 
 em, i {
@@ -104,20 +107,299 @@ em, i {
 }
 
 strong, b {
-  font-weight: bold;
+  font-weight: 600;
 }
 
 img {
   max-width: 100%;
+  height: auto;
+}
+
+blockquote {
+  margin: 0 0 1.1em;
+  padding-left: 1em;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}
+
+code, pre {
+  font-family: $mono;
+}
+
+code {
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  background: var(--soft);
+  color: var(--strong);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  margin: 0 0 1.4em;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-x: auto;
+
+  code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+}
+
+.table-wrap {
+  margin: 0 0 1.5em;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  font-size: 0.9em;
+}
+
+th, td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 2px solid var(--strong);
+  color: var(--strong);
+  font-weight: 600;
+}
+
+// For tables whose header row is empty: add {: .no-header} after the table
+.no-header thead {
+  display: none;
+}
+
+.date, .post-list time {
+  color: var(--muted);
+  font: 400 14px/1.6 $mono;
+}
+
+/*********************/
+/* LAYOUT / SECTIONS */
+/*********************/
+
+//
+// Header
+//
+
+.masthead {
+  border-bottom: 2px solid var(--strong);
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+}
+
+.site-info {
+  margin-right: auto;
+}
+
+.site-name {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+
+  a {
+    color: var(--strong);
+    text-decoration: none;
+  }
+}
+
+.site-description {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+
+  a {
+    margin-right: 22px;
+    color: var(--strong);
+    text-decoration: none;
+  }
+
+  a:hover, a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  @include mobile {
+    width: 100%;
+    margin-top: 14px;
+  }
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--control);
+  border-radius: 3px;
+  background: none;
+  color: var(--strong);
+  cursor: pointer;
+
+  // The script in the header shows it: without JavaScript it cannot work
+  &[hidden] {
+    display: none;
+  }
+
+  svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sun {
+    display: none;
+  }
+
+  @include mobile {
+    margin-left: auto;
+  }
+}
+
+[data-theme="dark"] .theme-toggle {
+  .sun {
+    display: block;
+  }
+
+  .moon {
+    display: none;
+  }
+}
+
+//
+// Main
+//
+
+#main {
+  min-height: 60vh;
+  padding-top: 44px;
+  padding-bottom: 72px;
+}
+
+// Home page: posts grouped by year
+.post-year + .post-year {
+  margin-top: 34px;
+}
+
+.post-year h2 {
+  margin: 0 0 0.5em;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    grid-column-gap: 12px;
+    align-items: baseline;
+    margin: 0;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    color: var(--strong);
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+    text-wrap: balance;
+  }
+
+  a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  @include mobile {
+    li {
+      grid-template-columns: 62px 1fr;
+    }
+  }
+}
+
+// Posts: numbered sections, like a reference manual
+.post {
+  counter-reset: section;
+
+  .date {
+    margin: 0 0 2em;
+  }
+
+  h2 {
+    counter-increment: section;
+    padding-top: 0.9em;
+    border-top: 1px solid var(--line);
+  }
+
+  h2:before {
+    content: counter(section) "\00a0\00a0";
+    color: var(--link);
+    font-family: $mono;
+    font-weight: 500;
+  }
+
+  // Figures are drawn for a white page, so they keep one at night
+  .entry img {
+    display: block;
+    margin: 1.6em auto;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #fff;
+  }
+}
+
+.page h1 {
+  margin-bottom: 1em;
 }
 
 // Portrait on the About page
 .portrait {
   float: right;
-  width: 180px;
-  height: 180px;
-  margin: 5px 0 15px 25px;
-  border-radius: 50%;
+  width: 170px;
+  height: 170px;
+  margin: 4px 0 14px 26px;
+  border-radius: 3px;
 
   @include mobile {
     display: block;
@@ -126,196 +408,22 @@ img {
   }
 }
 
-// Fixes images in popup boxes from Google Translate
-.gmnoprint img {
-  max-width: none;
-}
-
-.date {
-  font-style: italic;
-  color: $gray;
-}
-
-// Specify the color of the selection
-::-moz-selection {
-  color: $black;
-  background: $lightGray;
-}
-::selection {
-  color: $black;
-  background: $lightGray;
-}
-
-// Nicolas Gallagher's micro clearfix hack
-// http://nicolasgallagher.com/micro-clearfix-hack/
-.clearfix:before,
-.clearfix:after {
-    content: " ";
-    display: table;
-}
-
-.clearfix:after {
-    clear: both;
-}
-
-/*********************/
-/* LAYOUT / SECTIONS */
-/*********************/
-
 //
-// .masthead
+// Footer
 //
 
-.wrapper-masthead {
-  margin-bottom: 50px;
-}
+.site-footer {
+  border-top: 1px solid var(--line);
+  font-size: 15px;
 
-.masthead {
-  padding: 20px 0;
-  border-bottom: 1px solid $lightGray;
-
-  @include mobile {
-    text-align: center;
-  }
-}
-
-.site-avatar {
-  float: left;
-  width: 70px;
-  height: 70px;
-  margin-right: 15px;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
-
-  img {
-    border-radius: 5px;
-  }
-}
-
-.site-info {
-  float: left;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
-}
-
-.site-name {
-  margin: 0;
-  color: $darkGray;
-  cursor: pointer;
-  font-family: $helveticaNeue;
-  font-weight: 300;
-  font-size: 28px;
-  letter-spacing: 1px;
-}
-
-.site-description {
-  margin: -5px 0 0 0;
-  color: $gray;
-  font-size: 16px;
-
-  @include mobile {
-    margin: 3px 0;
-  }
-}
-
-nav {
-  float: right;
-  margin-top: 23px; // @TODO: Vertically middle align
-  font-family: $helveticaNeue;
-  font-size: 18px;
-
-  @include mobile {
-    float: none;
-    margin-top: 9px;
-    display: block;
-    font-size: 16px;
+  .container {
+    padding-top: 26px;
+    padding-bottom: 46px;
   }
 
   a {
-    margin-left: 20px;
-    color: $darkGray;
-    text-align: right;
-    font-weight: 300;
-    letter-spacing: 1px;
-
-    @include mobile {
-      margin: 0 10px;
-      color: $blue;
-    }
+    margin-right: 22px;
   }
 }
 
-//
-// .main
-//
-
-.posts > .post {
-  padding-bottom: 2em;
-  border-bottom: 1px solid $lightGray;
-}
-
-.posts > .post:last-child {
-  padding-bottom: 1em;
-  border-bottom: none;
-}
-
-.post {
-  blockquote {
-    margin: 1.8em .8em;
-    border-left: 2px solid $gray;
-    padding: 0.1em 1em;
-    color: $gray;
-    font-size: 22px;
-    font-style: italic;
-  }
-
-  table {
-    margin: 15px 0;
-    width: 100%;
-  }
-
-  th, td {
-    padding: 6px 10px;
-    border: 1px solid #ddd;
-    text-align: left;
-    vertical-align: top;
-  }
-
-  th {
-    font-weight: bold;
-  }
-
-  .comments {
-    margin-top: 10px;
-  }
-
-  .read-more {
-    text-transform: uppercase;
-    font-size: 15px;
-  }
-}
-
-.wrapper-footer {
-  margin-top: 50px;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  background-color: $lightGray;
-}
-
-footer {
-  padding: 20px 0;
-  text-align: center;
-}
-
-// Settled on moving the import of syntax highlighting to the bottom of the CSS
-// ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
 @import "highlights";
-@import "svg-icons";

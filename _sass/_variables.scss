@@ -1,25 +1,55 @@
-
 //
-// VARIABLES
+// THEME
+// Every colour on the site is one of these custom properties. The night
+// values apply when the script in _includes/theme.html sets data-theme="dark".
 //
 
-// Colors
-$blue: #4183C4;
+$sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+$mono: "IBM Plex Mono", Consolas, Menlo, monospace;
 
-// Grays
-$black: #000;
-$darkerGray: #222;
-$darkGray: #333;
-$gray: #666;
-$lightGray: #eee;
-$white: #fff;
+:root {
+  color-scheme: light;
 
-// Font stacks
-$helvetica: Helvetica, Arial, sans-serif;
-$helveticaNeue: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$georgia: Georgia, serif;
+  --bg: #fff;
+  --text: #2b3436;
+  --strong: #101819;
+  --muted: #5d6b6d;
+  --line: #d5dddd;
+  --control: #b9c5c5;
+  --soft: #edf2f2;
+  --link: #00666b;
 
-// Mobile breakpoints
+  --code-bg: #f5f8f8;
+  --code-text: #233032;
+  --code-keyword: #00666b;
+  --code-string: #8a4b00;
+  --code-comment: #647274;
+  --code-number: #7a3196;
+  --code-name: #1c5aa8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #151b1c;
+  --text: #c6d0d0;
+  --strong: #f0f5f5;
+  --muted: #8fa0a1;
+  --line: #303b3c;
+  --control: #465556;
+  --soft: #243031;
+  --link: #63c7c5;
+
+  --code-bg: #1b2324;
+  --code-text: #d3dcdc;
+  --code-keyword: #63c7c5;
+  --code-string: #e3b173;
+  --code-comment: #8fa0a1;
+  --code-number: #cf9fe4;
+  --code-name: #8fbcf2;
+}
+
+// Mobile breakpoint
 @mixin mobile {
   @media screen and (max-width: 640px) {
     @content;

@@ -79,6 +79,7 @@ CVA6 is an open-source, Linux-capable RISC-V core maintained by the OpenHW Group
 | Memory | 1 GiB of DDR3 at `0x80000000` |
 | Interrupts and timer | PLIC with 30 sources, CLINT with a 25 MHz time base |
 | Peripherals | 16550 UART, SPI controller with the SD card slot, GPIO |
+{: .no-header}
 
 Two properties of the core shape the design. It has a single hart, so the trusted OS and Linux share it rather than each owning a processor. And it has 8 PMP entries, which is the whole budget for keeping three pieces of software apart: the firmware, the trusted domain and the untrusted domain.
 
