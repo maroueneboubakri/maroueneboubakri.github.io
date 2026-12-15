@@ -1,5 +1,6 @@
 ---
 title: CSAW CTF Qualification Round 2017 - realism - rev400 - Writeup
+tags: [ctf, reversing, z3]
 ---
 
 Hi,

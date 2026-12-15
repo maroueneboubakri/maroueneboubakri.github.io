@@ -1,5 +1,6 @@
 ---
 title: European Cyber Week CTF 2017 - Red Diamond - Writeup
+tags: [ctf, reversing]
 ---
 
 Hi,

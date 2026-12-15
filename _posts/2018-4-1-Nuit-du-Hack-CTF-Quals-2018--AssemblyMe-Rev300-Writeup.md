@@ -1,5 +1,6 @@
 ---
 title: Nuit du Hack CTF Quals 2018 - AssemblyMe - Rev300 - Writeup
+tags: [ctf, reversing]
 ---
 
 Hi,  

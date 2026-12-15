@@ -1,5 +1,6 @@
 ---
 title: European Cyber Week CTF - Pwn350 + Rev250 - Writeup
+tags: [ctf, pwn, forensics]
 ---
 
 Hi,

@@ -1,5 +1,6 @@
 ---
 title: BSides Delhi CTF 2019 - Reloop Reversing - Writeup
+tags: [ctf, reversing]
 ---
 
 Hi,

@@ -1,5 +1,6 @@
 ---
 title: Nuit du Hack 2016 Quals - Secure File Reader - Pwn200 - Writeup
+tags: [ctf, pwn]
 ---
 
 Hi,

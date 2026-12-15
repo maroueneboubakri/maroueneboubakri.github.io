@@ -2,6 +2,8 @@
 layout: default
 ---
 
+<p class="browse"><a href="{{ site.baseurl }}/tags/">Browse by tag</a></p>
+
 {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
 {% for year in years %}
 <section class="post-year">

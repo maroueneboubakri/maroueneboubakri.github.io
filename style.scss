@@ -353,9 +353,39 @@ th {
 
   @include mobile {
     li {
-      grid-template-columns: 62px 1fr;
+      grid-template-columns: 70px 1fr;
     }
   }
+}
+
+.browse {
+  margin: 0 0 1.5em;
+  font-size: 15px;
+}
+
+// Tags: after the date of a post, and the index on the Tags page
+.tag {
+  display: inline-block;
+  margin-right: 14px;
+}
+
+.tag-index {
+  margin: 0 0 2.5em;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-block;
+    margin: 0 18px 8px 0;
+  }
+
+  span {
+    color: var(--muted);
+  }
+}
+
+.post-year h2:target {
+  color: var(--link);
 }
 
 // Posts: numbered sections, like a reference manual
@@ -364,6 +394,10 @@ th {
 
   .date {
     margin: 0 0 2em;
+  }
+
+  .date time {
+    margin-right: 14px;
   }
 
   h2 {

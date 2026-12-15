@@ -1,5 +1,6 @@
 ---
 title: Kaspersky Industrial CTF Quals 2017 - Web Keygen - rev700 - Writeup
+tags: [ctf, reversing, z3]
 ---
 
 

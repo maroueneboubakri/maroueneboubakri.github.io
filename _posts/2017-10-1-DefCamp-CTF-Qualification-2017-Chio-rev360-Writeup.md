@@ -1,5 +1,6 @@
 ---
 title: DefCamp CTF Qualification 2017 - Chio - rev360 - Writeup
+tags: [ctf, reversing]
 ---
 
 Hi,

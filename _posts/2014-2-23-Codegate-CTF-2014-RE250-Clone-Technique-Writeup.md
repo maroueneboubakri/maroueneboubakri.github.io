@@ -1,5 +1,6 @@
 ---
 title: Codegate CTF 2014 - RE250 - Clone Technique - Writeup
+tags: [ctf, reversing]
 ---
 
 Hi!

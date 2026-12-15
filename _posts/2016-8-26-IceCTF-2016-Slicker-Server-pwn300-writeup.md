@@ -1,5 +1,6 @@
 ---
 title: IceCTF 2016 - Slicker Server - pwn300 - writeup
+tags: [ctf, pwn, z3]
 ---
 
 Hi,

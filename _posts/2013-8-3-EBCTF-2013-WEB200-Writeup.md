@@ -1,5 +1,6 @@
 ---
 title: EBCTF 2013 - WEB200 - Writeup
+tags: [ctf, web]
 ---
 
 Hi!

@@ -1,0 +1,26 @@
+---
+layout: page
+title: Tags
+permalink: /tags/
+---
+
+{% assign tags = site.tags | sort %}
+<ul class="tag-index">
+  {% for tag in tags %}
+  <li><a href="#{{ tag[0] | slugify }}">{{ tag[0] }}</a> <span>{{ tag[1].size }}</span></li>
+  {% endfor %}
+</ul>
+
+{% for tag in tags %}
+<section class="post-year">
+  <h2 id="{{ tag[0] | slugify }}">{{ tag[0] }}</h2>
+  <ul class="post-list">
+    {% for post in tag[1] %}
+    <li>
+      <time datetime="{{ post.date | date: "%Y-%m-%d" }}">{{ post.date | date: "%b %Y" }}</time>
+      <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}

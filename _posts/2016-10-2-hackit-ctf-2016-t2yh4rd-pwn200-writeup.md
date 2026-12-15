@@ -1,5 +1,6 @@
 ---
 title: Hackit CTF 2016 - t2yh4rd - pwn200 - writeup
+tags: [ctf, pwn]
 ---
 
 Hello,
