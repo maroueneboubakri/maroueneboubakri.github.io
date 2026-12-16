@@ -14,3 +14,9 @@
 	</script>
 	<!-- End Google Analytics -->
 {% endif %}
+{% if site.goatcounter and site.goatcounter != "" %}
+	<!-- GoatCounter -->
+	<script>window.goatcounter = { path: {{ page.url | jsonify }} };</script>
+	<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+	<!-- End GoatCounter -->
+{% endif %}

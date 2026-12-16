@@ -1,0 +1,20 @@
+{% if site.goatcounter and site.goatcounter != "" %}
+<span class="views" hidden></span>
+<script>
+  // Public view count from GoatCounter, which stores paths without the trailing slash.
+  // Stays hidden if the count is blocked or not there yet.
+  (function () {
+    var views = document.querySelector('.views');
+    var path = {{ page.url | jsonify }}.replace(/\/+$/, '');
+
+    fetch('https://{{ site.goatcounter }}.goatcounter.com/counter/' + encodeURIComponent(path) + '.json')
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        views.textContent = data.count + (data.count === '1' ? ' view' : ' views');
+        views.hidden = false;
+      })
+      .catch(function () {});
+  })();
+</script>
+{% endif %}
