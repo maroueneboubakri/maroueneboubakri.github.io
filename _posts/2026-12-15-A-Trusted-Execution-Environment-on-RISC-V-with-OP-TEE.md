@@ -1,6 +1,7 @@
 ---
 title: A Trusted Execution Environment on RISC-V with OP-TEE
 tags: [risc-v, tee, tf-rv, cva6]
+image: /images/optee-riscv-cva6-architecture-card.png
 ---
 
 OP-TEE now runs as a Trusted Execution Environment on CVA6, the open-source 64-bit RISC-V application core of the OpenHW Group, next to a standard Linux system on a Digilent Genesys 2 FPGA board. Every layer of the stack is open: the processor RTL, the machine-mode firmware, the trusted OS, the boot loader and the kernel.
